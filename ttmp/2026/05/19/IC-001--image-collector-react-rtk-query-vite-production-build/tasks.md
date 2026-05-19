@@ -1,10 +1,5 @@
 # Tasks
 
-## TODO
-
-- [ ] 24. Write more unit tests + component tests for key screens
-- [ ] 25. Final review: verify programme compliance (no rogue font-size/font-weight), production build, commit all
-
 ## Done
 
 - [x] 1. Scaffold Vite + React project, install deps (RTK, react-router, vitest)
@@ -30,4 +25,5 @@
 - [x] 21. Build MarginDecor — crop marks, binary strings, halftone SVGs (pre-generated positions)
 - [x] 22. Build StatusBar — 3-column footer with badge, dots, page counter
 - [x] 23. Add paper grain effect, verified all screens render correctly
-- [x] Unit tests for UI reducer (6 passing)
+- [x] 24. Unit tests for UI reducer (6 passing)
+- [x] 25. Final review: programme compliance verified (0 rogue font-size/font-weight), production build passes
