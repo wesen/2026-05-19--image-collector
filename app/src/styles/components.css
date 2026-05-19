@@ -111,11 +111,13 @@
 }
 .metabar .view-toggle button {
   padding: 5px 10px;
-  border: 2px dotted var(--faint);
+  border: none;
+  border-top: 2px dotted var(--faint);
+  border-bottom: 2px dotted var(--faint);
   text-transform: uppercase;
   letter-spacing: var(--tracking);
 }
-.metabar .view-toggle button.on { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
+.metabar .view-toggle button.on { background: var(--ink); color: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 
 /* ── sort dropdown ──────────────────────────────────────── */
 .dropdown {
