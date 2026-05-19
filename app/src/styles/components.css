@@ -145,8 +145,8 @@
 .grid.dense  { grid-template-columns: repeat(6, 1fr); gap: var(--u6) var(--u4); }
 .grid.list   { grid-template-columns: 1fr; gap: 0; }
 
-.item { cursor: pointer; position: relative; border-bottom: 1px solid var(--ink); padding-bottom: calc(var(--u3) - 1px); }
-.item:hover { border-bottom-width: 2px; padding-bottom: calc(var(--u3) - 2px); }
+.item { cursor: pointer; position: relative; border-bottom: 1px solid var(--mute); padding-bottom: calc(var(--u3) - 1px); }
+.item:hover { border-bottom: 2px solid var(--ink); padding-bottom: calc(var(--u3) - 2px); }
 .item .frame {
   height: 160px;
   display: flex; align-items: center; justify-content: center;
