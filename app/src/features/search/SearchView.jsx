@@ -48,7 +48,6 @@ export default function SearchView() {
       <div className="search-bar">
         <span className="prompt">&gt;</span>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="search archive…" autoFocus />
-        <span className="prompt blink"></span>
       </div>
 
       <div className="filters">

@@ -432,16 +432,6 @@
   border: 0;
   outline: none;
 }
-.blink::after {
-  content: "";
-  display: inline-block;
-  width: 8px; height: 14px;
-  background: var(--ink);
-  vertical-align: middle;
-  margin-left: 2px;
-  animation: blink 1s steps(2) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
 
 .filters {
   display: grid;
