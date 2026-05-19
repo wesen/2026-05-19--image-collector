@@ -10,7 +10,9 @@
   align-items: center;
   gap: var(--u);
   padding: 8px 12px;
-  border: 2px dotted var(--faint);
+  border: none;
+  border-top: 2px dotted var(--faint);
+  border-bottom: 2px dotted var(--faint);
   background: transparent;
   color: var(--ink);
   font-size: var(--a);
@@ -18,10 +20,10 @@
   letter-spacing: var(--tracking);
   transition: background 100ms, color 100ms;
 }
-.btn:hover { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
+.btn:hover { background: var(--ink); color: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 .btn.icon-btn { padding: 6px 8px; }
-.btn.ghost { border-color: transparent; }
-.btn.ghost:hover { background: transparent; color: var(--ink); border-color: var(--ink); border: 2px solid var(--ink); }
+.btn.ghost { border-color: transparent; border-top-color: transparent; border-bottom-color: transparent; }
+.btn.ghost:hover { background: transparent; color: var(--ink); border-top-color: var(--ink); border-bottom-color: var(--ink); border-top-style: solid; border-bottom-style: solid; }
 
 /* ── tag / pill ────────────────────────────────────────── */
 .tag {
