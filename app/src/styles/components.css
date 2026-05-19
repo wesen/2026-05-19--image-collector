@@ -93,9 +93,10 @@
   gap: var(--u3);
 }
 .metabar .count {
-  font-size: var(--b);
+  font-size: var(--a);
   color: var(--ink);
-  letter-spacing: -0.005em;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
 }
 .metabar .sort {
   position: relative;
