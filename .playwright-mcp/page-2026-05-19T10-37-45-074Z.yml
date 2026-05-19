@@ -1,0 +1,70 @@
+- generic [ref=e3]:
+  - generic: 1010 0101 1010
+  - generic: "| | | | + | | + |"
+  - img
+  - generic: / A / X / B / / C C C
+  - img
+  - generic: 00_142 AA_09 ZX_17 Q1
+  - img
+  - generic: └
+  - img
+  - banner [ref=e8]:
+    - generic [ref=e11] [cursor=pointer]: LINK-COLLECTOR
+    - navigation [ref=e12]:
+      - link "LIBRARY" [ref=e13] [cursor=pointer]:
+        - /url: /
+      - link "COLLECTIONS" [ref=e14] [cursor=pointer]:
+        - /url: /collections
+      - link "SEARCH" [ref=e15] [cursor=pointer]:
+        - /url: /search
+      - link "PROFILE" [ref=e16] [cursor=pointer]:
+        - /url: /profile
+    - generic [ref=e17]:
+      - generic [ref=e18]: 1010 0101 1010
+      - button "+ ADD" [ref=e24] [cursor=pointer]
+  - main [ref=e26]:
+    - button "← ALL ITEMS" [ref=e27] [cursor=pointer]
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - img [ref=e33]
+        - generic [ref=e44]:
+          - button "−" [ref=e45] [cursor=pointer]
+          - generic [ref=e46]: 100%
+          - button "+" [ref=e47] [cursor=pointer]
+      - complementary [ref=e48]:
+        - generic [ref=e49]:
+          - button "EDIT INFO" [ref=e50] [cursor=pointer]
+          - button "DELETE" [ref=e51] [cursor=pointer]
+        - generic [ref=e52]: ITEM
+        - heading "plot_01.png" [level=2] [ref=e53]
+        - generic [ref=e54]:
+          - term [ref=e55]: TYPE
+          - definition [ref=e56]: image
+          - term [ref=e57]: DIMENSIONS
+          - definition [ref=e58]: 512×342
+          - term [ref=e59]: SIZE
+          - definition [ref=e60]: 28 KB
+          - term [ref=e61]: ADDED
+          - definition [ref=e62]: MAY 24, 2026 14:32
+          - term [ref=e63]: URL
+          - definition [ref=e64]: link-collector://item/plot_01
+        - generic [ref=e66]: TAGS
+        - generic [ref=e67]:
+          - generic [ref=e68] [cursor=pointer]: DATA
+          - generic [ref=e69] [cursor=pointer]: PLOT
+          - generic [ref=e70] [cursor=pointer]: GRAPH
+          - generic [ref=e71] [cursor=pointer]: WIREFRAME
+          - generic [ref=e72] [cursor=pointer]: + ADD
+        - generic [ref=e73]: NOTES
+        - generic [ref=e74]:
+          - generic [ref=e75]: Early batch plot from archive.
+          - generic [ref=e76]: Multiple data series overlay.
+        - generic [ref=e78]: COLLECTION
+        - generic [ref=e82] [cursor=pointer]: RESEARCH
+  - contentinfo [ref=e83]:
+    - generic [ref=e86]: ITEM DETAIL
+    - generic [ref=e87]:
+      - generic [ref=e88]: / / / / / / /
+      - generic [ref=e92]: +
+      - generic [ref=e93]: · · · · · · ·
+    - generic [ref=e94]: TOTAL 016 ITEMS · PAGE DETAIL

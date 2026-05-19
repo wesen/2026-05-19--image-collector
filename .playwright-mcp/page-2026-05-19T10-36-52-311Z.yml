@@ -1,0 +1,33 @@
+- generic [ref=e3]:
+  - generic: 1010 0101 1010
+  - generic: "| | | | + | | + |"
+  - img
+  - generic: / A / X / B / / C C C
+  - img
+  - generic: 00_142 AA_09 ZX_17 Q1
+  - img
+  - generic: └
+  - img
+  - banner [ref=e8]:
+    - generic [ref=e11] [cursor=pointer]: LINK-COLLECTOR
+    - navigation [ref=e12]:
+      - link "LIBRARY" [ref=e13] [cursor=pointer]:
+        - /url: /
+      - link "COLLECTIONS" [ref=e14] [cursor=pointer]:
+        - /url: /collections
+      - link "SEARCH" [ref=e15] [cursor=pointer]:
+        - /url: /search
+      - link "PROFILE" [ref=e16] [cursor=pointer]:
+        - /url: /profile
+    - generic [ref=e17]:
+      - generic [ref=e18]: 1010 0101 1010
+      - button "+ ADD" [ref=e24] [cursor=pointer]
+  - main [ref=e26]:
+    - generic [ref=e27]: LOADING…
+  - contentinfo [ref=e28]:
+    - generic [ref=e31]: A PRIVATE ARCHIVE
+    - generic [ref=e32]:
+      - generic [ref=e33]: / / / / / / /
+      - generic [ref=e37]: +
+      - generic [ref=e38]: · · · · · · ·
+    - generic [ref=e39]: TOTAL 000 ITEMS · PAGE QUERY

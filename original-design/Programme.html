@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programme № 1 — Typographic Constraints for the Archive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       THE PROGRAMME — typographic constants
+       The only sizes that exist in the system: --a, --b
+       The only weight: 400. The only family: IBM Plex Mono.
+       ===================================================== */
+    :root {
+      --paper: #f4f1ea;
+      --ink:   #111111;
+      --mute:  #8a8a85;
+      --rule:  #111111;
+
+      --a: 13px;       /* the small. used for everything. */
+      --b: 28px;       /* the large. used once per moment. */
+
+      --tracking: 0.06em;
+      --leading: 1.5;
+      --unit: 8px;     /* 1u = 8px. the only spacing currency. */
+
+      --family: "IBM Plex Mono", ui-monospace, monospace;
+      --weight: 400;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--family);
+      font-weight: var(--weight);
+      font-size: var(--a);
+      line-height: var(--leading);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ink); color: var(--paper); }
+
+    /* ----- the four roles, derived from size × case × value -----
+       DISPLAY:  b · lower · ink   — once per page
+       BODY:     a · lower · ink   — reading
+       LABEL:    a · UPPER · mute  — field tags, navigation
+       CAPTION:  a · UPPER · ink   — emphasized status / metadata
+    */
+    .display { font-size: var(--b); line-height: 1.25; letter-spacing: -0.005em; }
+    .body    { font-size: var(--a); color: var(--ink); }
+    .label   { font-size: var(--a); color: var(--mute); text-transform: uppercase; letter-spacing: var(--tracking); }
+    .caption { font-size: var(--a); color: var(--ink);  text-transform: uppercase; letter-spacing: var(--tracking); }
+    .mute    { color: var(--mute); }
+
+    /* ----- devices (everything else hierarchy is made of) ----- */
+    .ru-1     { border-top: 1px solid var(--rule); }
+    .ru-d     { border-top: 1px dashed var(--rule); }
+    .ru-dot   { border-top: 1px dotted var(--rule); }
+    .ru-r     { border-right: 1px solid var(--rule); }
+    .ru-l     { border-left: 1px solid var(--rule); }
+    .ru-b     { border-bottom: 1px solid var(--rule); }
+
+    /* paper grain */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1;
+      background-image:
+        radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+        radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 3px 3px, 7px 7px;
+      background-position: 0 0, 1px 2px;
+      mix-blend-mode: multiply;
+      opacity: 0.5;
+    }
+    body > * { position: relative; z-index: 2; }
+
+    /* =====================================================
+       page layout — 12-column grid, 64px outer pad, 24px gutter
+       ===================================================== */
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px;
+      position: relative;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+    }
+    .col-2  { grid-column: span 2; }
+    .col-3  { grid-column: span 3; }
+    .col-4  { grid-column: span 4; }
+    .col-5  { grid-column: span 5; }
+    .col-6  { grid-column: span 6; }
+    .col-7  { grid-column: span 7; }
+    .col-8  { grid-column: span 8; }
+    .col-9  { grid-column: span 9; }
+    .col-12 { grid-column: span 12; }
+
+    /* section spacing — only multiples of 8 */
+    section { padding: 64px 0; border-top: 1px solid var(--ink); }
+    section:first-of-type { border-top: 0; }
+
+    /* the header of every section is the same: number + label + title */
+    .sec-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+      margin-bottom: 40px;
+    }
+    .sec-num { grid-column: span 2; }
+    .sec-ttl { grid-column: span 10; }
+
+    /* small reset for lists */
+    ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+    dl { display: grid; grid-template-columns: 80px 1fr; row-gap: 8px; }
+    p { margin: 0; }
+    p + p { margin-top: 16px; }
+
+    /* corner crop marks (kept across all pages of the programme) */
+    .crop { position: absolute; width: 14px; height: 14px; border: 1px solid var(--ink); }
+    .crop.tl { top: 24px; left: 24px; border-right: 0; border-bottom: 0; }
+    .crop.tr { top: 24px; right: 24px; border-left: 0; border-bottom: 0; }
+    .crop.bl { bottom: 24px; left: 24px; border-right: 0; border-top: 0; }
+    .crop.br { bottom: 24px; right: 24px; border-left: 0; border-top: 0; }
+
+    /* ============= cover ============= */
+    .cover {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 64px;
+      gap: 64px;
+    }
+    .cover .head {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .cover .stamp {
+      border: 1px solid var(--ink);
+      padding: 8px 12px;
+      display: inline-flex; gap: 16px;
+      white-space: nowrap;
+    }
+    .cover .title {
+      align-self: center;
+    }
+    .cover h1 {
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .cover .foot {
+      display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+    }
+
+    /* ============= matrix ============= */
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      grid-template-rows: 40px 1fr 1fr;
+    }
+    .matrix > div {
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 24px;
+      min-height: 140px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .matrix > div:nth-child(3n) { border-right: 0; }
+    .matrix > div.h { min-height: 0; border-bottom: 1px solid var(--ink); }
+    .matrix .ax {
+      background: var(--ink); color: var(--paper);
+    }
+    .matrix .ax.tl {
+      background: transparent; color: var(--ink);
+      display: grid; place-items: center;
+      font-size: 9px; letter-spacing: 0.1em;
+    }
+    .matrix .cell .ex {
+      font-size: var(--a);
+      line-height: 1.4;
+    }
+    .matrix .cell .role {
+      font-size: 11px;
+      letter-spacing: var(--tracking);
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .matrix .cell .ex.big { font-size: var(--b); line-height: 1.1; }
+    .matrix .cell .ex.up { text-transform: uppercase; letter-spacing: var(--tracking); }
+    .matrix .cell .ex.muted { color: var(--mute); }
+
+    /* ============= specimen blocks ============= */
+    .spec {
+      border: 1px solid var(--ink);
+      padding: 24px;
+      min-height: 200px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .spec .corner {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 9px; letter-spacing: 0.1em;
+    }
+    .spec .meta {
+      font-size: 9px; letter-spacing: 0.1em;
+      color: var(--mute); text-transform: uppercase;
+    }
+    .spec .ex {
+      margin: 16px 0;
+    }
+    .scale-r {
+      display: grid; grid-template-columns: 32px 1fr;
+      align-items: baseline;
+      column-gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--ink);
+    }
+    .scale-r:last-child { border-bottom: 0; }
+    .scale-r .px { color: var(--mute); }
+
+    /* ============= the constraints list ============= */
+    .constraint-list {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 0;
+    }
+    .constraint-list > div {
+      padding: 16px 0;
+      border-top: 1px dashed var(--ink);
+    }
+    .constraint-list > div:nth-child(-n+3) { border-top: 1px solid var(--ink); }
+
+    /* ============= application mocks ============= */
+    .app-block {
+      border: 1px solid var(--ink);
+      padding: 32px;
+      background: var(--paper);
+      position: relative;
+    }
+    .app-block .corner {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 9px; letter-spacing: 0.1em;
+    }
+    /* the rebuilt item card */
+    .demo-card {
+      display: flex; flex-direction: column; gap: 16px;
+      width: 220px;
+    }
+    .demo-card .art {
+      height: 130px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .demo-card .l1 { /* item name — BODY */
+      font-size: var(--a);
+    }
+    .demo-card .l2 { /* meta — LABEL */
+      display: flex; justify-content: space-between;
+      font-size: var(--a); color: var(--mute);
+      text-transform: uppercase; letter-spacing: var(--tracking);
+    }
+
+    /* the rebuilt detail header */
+    .demo-detail h2 {
+      font-size: var(--b); font-weight: 400; margin: 0;
+      line-height: 1.2; letter-spacing: -0.005em;
+    }
+    .demo-detail .kv {
+      display: grid; grid-template-columns: 110px 1fr;
+      row-gap: 8px; margin-top: 24px;
+    }
+
+    /* the rebuilt header bar */
+    .demo-bar {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 24px;
+      padding: 16px 24px;
+      border: 1px solid var(--ink);
+    }
+    .demo-bar .nav { display: flex; gap: 24px; justify-content: center; }
+    .demo-bar .nav .on::before { content: "[ "; }
+    .demo-bar .nav .on::after { content: " ]"; }
+    .demo-bar .right { justify-self: end; }
+
+    /* the rebuilt list row */
+    .demo-list {
+      display: grid;
+      grid-template-columns: 60px 2fr 1fr 1fr 100px;
+      align-items: center;
+      column-gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--ink);
+    }
+    .demo-list .lh {
+      color: var(--mute); text-transform: uppercase; letter-spacing: var(--tracking);
+    }
+
+    /* SVG art */
+    .art-svg { color: var(--ink); }
+    .art-svg svg { max-width: 100%; max-height: 100%; }
+
+    /* before / after note bar */
+    .ba-note {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 1px solid var(--ink);
+      margin-bottom: 24px;
+    }
+    .ba-note > div { padding: 16px 24px; }
+    .ba-note > div + div { border-left: 1px solid var(--ink); }
+
+    /* forbidden list */
+    .forbidden {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+    .forbidden .row {
+      padding: 16px 0;
+      border-top: 1px dashed var(--ink);
+      display: grid; grid-template-columns: 24px 1fr;
+      gap: 16px;
+    }
+    .forbidden .row.first { border-top: 1px solid var(--ink); }
+    .forbidden .x {
+      font-size: var(--a); color: var(--ink);
+    }
+    /* visualise the forbidden things — these are the ONLY places where the
+       programme is broken, on purpose, to demonstrate refusal */
+    .ex-bold  { font-weight: 700; text-decoration: line-through; color: var(--mute); }
+    .ex-ital  { font-style: italic; text-decoration: line-through; color: var(--mute); }
+    .ex-color { color: #b03020; text-decoration: line-through; }
+    .ex-size  { font-size: 18px; text-decoration: line-through; color: var(--mute); }
+    .ex-font  { font-family: Georgia, serif; text-decoration: line-through; color: var(--mute); }
+    .ex-track { letter-spacing: 0.3em; text-decoration: line-through; color: var(--mute); }
+
+    /* corner numerals */
+    .num {
+      font-size: var(--a);
+      letter-spacing: var(--tracking);
+      text-transform: uppercase;
+    }
+
+    /* the deductive trace: 4 squares showing how roles compose */
+    .trace {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .trace .step {
+      border: 1px solid var(--ink);
+      padding: 16px 18px;
+      min-height: 160px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .trace .step .top {
+      font-size: var(--a);
+      color: var(--mute);
+      text-transform: uppercase; letter-spacing: var(--tracking);
+    }
+    .trace .step .demo {
+      font-size: var(--a);
+    }
+    .trace .step .demo.big { font-size: var(--b); }
+    .trace .step .demo.up  { text-transform: uppercase; letter-spacing: var(--tracking); }
+
+    /* footer of the doc */
+    .colophon {
+      display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px;
+      padding: 48px 64px;
+      border-top: 1px solid var(--ink);
+      font-size: var(--a);
+    }
+
+    /* small helpers */
+    .vstack-1 > * + * { margin-top: 8px; }
+    .vstack-2 > * + * { margin-top: 16px; }
+    .vstack-3 > * + * { margin-top: 24px; }
+    .vstack-4 > * + * { margin-top: 32px; }
+    .vstack-5 > * + * { margin-top: 48px; }
+    .hstack { display: flex; gap: 16px; }
+    .hstack-l { display: flex; gap: 24px; }
+    .pill {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--ink);
+      font-size: var(--a);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking);
+    }
+
+    /* the proof block (before / after of an actual screen) */
+    .proof {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    .proof-pane {
+      border: 1px solid var(--ink);
+      padding: 24px;
+      min-height: 360px;
+    }
+    .proof-pane .tag {
+      font-size: var(--a); color: var(--mute);
+      text-transform: uppercase; letter-spacing: var(--tracking);
+      margin-bottom: 16px;
+      display: flex; justify-content: space-between;
+    }
+
+    /* a typographic chord chart — every legal combination, on one page */
+    .chord {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--ink);
+    }
+    .chord > div {
+      padding: 24px;
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      min-height: 110px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .chord .tag { font-size: 9px; letter-spacing: 0.1em; color: var(--mute); }
+
+  </style>
+</head>
+<body>
+
+<!-- =========================================================
+     COVER
+     ========================================================= -->
+<div class="cover">
+  <span class="crop tl"></span>
+  <span class="crop tr"></span>
+  <span class="crop bl"></span>
+  <span class="crop br"></span>
+
+  <div class="head">
+    <div class="vstack-1">
+      <div class="label">PROGRAMME № 1 · TYPOGRAPHIC CONSTRAINTS</div>
+      <div class="label">FOR: image-collector · A PRIVATE ARCHIVE</div>
+    </div>
+    <div class="stamp">
+      <span class="caption">REV 01</span>
+      <span class="label">MAY 26 / 26</span>
+      <span class="label">A.P.</span>
+    </div>
+  </div>
+
+  <div class="title">
+    <div class="label" style="margin-bottom: 24px;">— A SET OF RULES —</div>
+    <h1 style="max-width: 22ch;">a programme for setting type with as little type as possible.</h1>
+    <p class="mute" style="margin-top: 32px; max-width: 60ch; line-height: 1.7;">
+      One family. One weight. Two sizes. Two cases. Three values. Everything
+      else &mdash; hierarchy, emphasis, surprise &mdash; is delegated to position,
+      space, and rules. The premise: that an archive should look like an
+      archive, not like an advertisement for itself.
+    </p>
+  </div>
+
+  <div class="foot">
+    <div class="col-3 vstack-1">
+      <div class="label">FAMILY</div>
+      <div class="body">IBM Plex Mono</div>
+    </div>
+    <div class="col-3 vstack-1">
+      <div class="label">WEIGHTS</div>
+      <div class="body">400 only</div>
+    </div>
+    <div class="col-3 vstack-1">
+      <div class="label">SIZES</div>
+      <div class="body">13 / 28 px</div>
+    </div>
+    <div class="col-3 vstack-1">
+      <div class="label">ROLES</div>
+      <div class="body">4 total</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="page">
+
+  <!-- =========================================================
+       § 0  ·  PREMISE
+       ========================================================= -->
+  <section style="border-top: 0; padding-top: 0;">
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 0</span></div>
+      <div class="sec-ttl"><span class="caption">PREMISE</span></div>
+    </div>
+    <div class="grid">
+      <div class="col-6 vstack-3">
+        <p class="display" style="max-width: 22ch;">A programme is a set of rules for getting the same kind of answer to a different question, every time.</p>
+        <p class="mute body" style="max-width: 64ch; line-height: 1.7;">
+          The interface for this archive should feel inevitable. Every screen
+          made of the same materials, in the same proportions, settling the
+          same hierarchies the same way. We achieve that by removing
+          decisions, not adding them. The fewer typographic moves available
+          to us, the more disciplined the result.
+        </p>
+      </div>
+      <div class="col-5" style="grid-column: 8 / span 5;">
+        <div class="vstack-2">
+          <div class="caption">RESULT</div>
+          <p class="body" style="line-height: 1.8;">
+            Two sizes of one weight of one family, plus four <span class="caption">DEVICES</span>
+            (case, value, rule, position), compose every label, title, paragraph,
+            list, table, status, and form across the product.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 1  ·  CONSTANTS
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 1</span></div>
+      <div class="sec-ttl"><span class="caption">CONSTANTS · these never change</span></div>
+    </div>
+
+    <div class="constraint-list">
+      <div class="label">family</div>
+      <div class="body">IBM Plex Mono</div>
+      <div class="mute body">A fixed-width type. Two virtues: an honest grid, and a refusal of decoration.</div>
+
+      <div class="label">weight</div>
+      <div class="body">Regular (400)</div>
+      <div class="mute body">Only one. We do not bold. Emphasis is positional, not visual.</div>
+
+      <div class="label">leading</div>
+      <div class="body">1.5 × size</div>
+      <div class="mute body">Identical for all four roles. Vertical rhythm holds across the document.</div>
+
+      <div class="label">unit</div>
+      <div class="body">8 px</div>
+      <div class="mute body">All padding, margins, and gaps are integer multiples. 8, 16, 24, 32, 48, 64.</div>
+
+      <div class="label">tracking</div>
+      <div class="body">0 for lower · 0.06em for UPPER</div>
+      <div class="mute body">Uppercase tracking is the only letter-spacing in the system.</div>
+
+      <div class="label">case</div>
+      <div class="body">lower · UPPER</div>
+      <div class="mute body">Title Case is forbidden. So is small caps. Mixed case below; UPPERCASE for labels.</div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 2  ·  VARIABLES
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 2</span></div>
+      <div class="sec-ttl"><span class="caption">VARIABLES · only three axes</span></div>
+    </div>
+    <div class="grid">
+      <div class="col-4">
+        <div class="spec">
+          <span class="corner">A · SIZE · 2 VALUES</span>
+          <div class="vstack-3" style="margin-top: 24px;">
+            <div class="scale-r"><span class="px">a</span><span class="body">13 px · the small</span></div>
+            <div class="scale-r"><span class="px">b</span><span class="display" style="font-size: 28px; line-height: 1;">28 px</span></div>
+          </div>
+          <div class="label" style="margin-top: auto; padding-top: 16px;">USED FOR EVERYTHING / RESERVED</div>
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="spec">
+          <span class="corner">B · CASE · 2 VALUES</span>
+          <div class="vstack-3" style="margin-top: 24px;">
+            <div class="scale-r"><span class="px">↓</span><span class="body">lower with tracking 0</span></div>
+            <div class="scale-r"><span class="px">↑</span><span class="caption">UPPER WITH TRACKING 0.06</span></div>
+          </div>
+          <div class="label" style="margin-top: auto; padding-top: 16px;">CONTENT / ROLE</div>
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="spec">
+          <span class="corner">C · VALUE · 3 VALUES</span>
+          <div class="vstack-3" style="margin-top: 24px;">
+            <div class="scale-r"><span class="px" style="background: #111; color: var(--paper); padding: 2px 6px;">k</span><span class="body">ink &nbsp; · &nbsp; #111</span></div>
+            <div class="scale-r"><span class="px" style="background: #8a8a85; color: var(--paper); padding: 2px 6px;">m</span><span class="body mute">mute · #8a8a85</span></div>
+            <div class="scale-r"><span class="px" style="background: #f4f1ea; color: #111; border: 1px solid #111; padding: 2px 6px;">p</span><span class="body mute">paper · ground only</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 3  ·  THE MATRIX  — every legal composition
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 3</span></div>
+      <div class="sec-ttl"><span class="caption">THE MATRIX · size × case = 4 roles</span></div>
+    </div>
+
+    <div class="matrix">
+      <div class="h ax tl">SIZE ↓ &nbsp;/&nbsp; CASE →</div>
+      <div class="h ax label" style="display: grid; place-items: center;">LOWER</div>
+      <div class="h ax label" style="display: grid; place-items: center;">UPPER</div>
+
+      <div class="ax label" style="display: grid; place-items: center; min-height: 0;">A · 13 PX</div>
+      <div class="cell">
+        <div class="role">BODY  ·  a · lower · ink</div>
+        <div class="ex">the arrangement of complexity.</div>
+      </div>
+      <div class="cell">
+        <div class="role">LABEL/CAPTION  ·  a · UPPER</div>
+        <div class="ex up muted">FIELD LABEL</div>
+        <div class="ex up">CAPTION</div>
+      </div>
+
+      <div class="ax label" style="display: grid; place-items: center; min-height: 0;">B · 28 PX</div>
+      <div class="cell">
+        <div class="role">DISPLAY  ·  b · lower · ink</div>
+        <div class="ex big">a private archive.</div>
+      </div>
+      <div class="cell" style="background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,0.05) 6px 7px);">
+        <div class="role">— · refused</div>
+        <div class="ex muted body">no role at b · UPPER. shouting twice is shouting once.</div>
+      </div>
+    </div>
+
+    <p class="mute body" style="margin-top: 16px; max-width: 64ch; line-height: 1.8;">
+      Three legal cells. One refusal. The fourth role (LABEL vs CAPTION) is
+      separated by value, not size: mute for labels, ink for captions. So we
+      get four roles from three legal combinations, by using value as the
+      tiebreaker.
+    </p>
+  </section>
+
+
+  <!-- =========================================================
+       § 4  ·  THE FOUR ROLES — specimens
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 4</span></div>
+      <div class="sec-ttl"><span class="caption">ROLES · the four atoms</span></div>
+    </div>
+
+    <div class="trace">
+
+      <div class="step">
+        <div class="top">DISPLAY</div>
+        <div class="demo big">archive.</div>
+        <div class="label">b · lower · ink<br/>once per page</div>
+      </div>
+
+      <div class="step">
+        <div class="top">BODY</div>
+        <div class="demo">plot_01.png, an early batch plot from the archive.</div>
+        <div class="label">a · lower · ink<br/>reading text, names</div>
+      </div>
+
+      <div class="step">
+        <div class="top">CAPTION</div>
+        <div class="demo up">PUBLIC · 19 ITEMS</div>
+        <div class="label">a · UPPER · ink<br/>emphasized metadata</div>
+      </div>
+
+      <div class="step">
+        <div class="top">LABEL</div>
+        <div class="demo up muted" style="color: var(--mute);">FIELD · TAG · NAV</div>
+        <div class="label">a · UPPER · mute<br/>structural tags</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 32px;">
+      <div class="col-12">
+        <div class="ba-note">
+          <div class="vstack-1">
+            <div class="label">DECISION TABLE</div>
+            <div class="body">if it's a title — DISPLAY, once.</div>
+            <div class="body">if it's a name, a sentence, a number to read — BODY.</div>
+            <div class="body">if it's a structural label or a navigation item — LABEL.</div>
+            <div class="body">if it's a key piece of metadata you'd circle on a printed page — CAPTION.</div>
+          </div>
+          <div class="vstack-1">
+            <div class="label">FALLBACK</div>
+            <div class="body">when in doubt, use BODY.</div>
+            <div class="mute body">If it can still be read at <span class="caption">A · LOWER · INK</span>, it should be.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 5  ·  DEVICES — hierarchy by non-typographic means
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 5</span></div>
+      <div class="sec-ttl"><span class="caption">DEVICES · hierarchy without changing the type</span></div>
+    </div>
+
+    <div class="chord">
+      <div>
+        <div class="tag">SPACE · 8u between groups</div>
+        <div>
+          <div class="body">plot_01.png</div>
+          <div class="label">IMAGE · 512 × 342</div>
+          <div style="height: 64px;"></div>
+          <div class="body">structure_02.png</div>
+          <div class="label">IMAGE · 640 × 480</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">RULE · solid 1px separator</div>
+        <div>
+          <div class="body" style="padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 12px;">plot_01.png</div>
+          <div class="body" style="padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 12px;">structure_02.png</div>
+          <div class="body">font_sample.png</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">RULE · dashed 1px for soft grouping</div>
+        <div>
+          <div class="body" style="padding-bottom: 12px; border-bottom: 1px dashed var(--ink); margin-bottom: 12px;">plot_01.png</div>
+          <div class="body" style="padding-bottom: 12px; border-bottom: 1px dashed var(--ink); margin-bottom: 12px;">structure_02.png</div>
+          <div class="body">font_sample.png</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">POSITION · the active item is [ bracketed ]</div>
+        <div class="hstack-l" style="font-size: var(--a); text-transform: uppercase; letter-spacing: var(--tracking);">
+          <span>library</span>
+          <span>[ collections ]</span>
+          <span>search</span>
+        </div>
+        <div style="height: 16px;"></div>
+        <div class="label">no bold. no color. no underline.</div>
+      </div>
+      <div>
+        <div class="tag">VALUE · mute defers, ink presents</div>
+        <div>
+          <div><span class="caption">DIMENSIONS</span> &nbsp; <span class="body">512 × 342</span></div>
+          <div style="margin-top: 8px;"><span class="caption">SIZE</span> &nbsp;&nbsp;&nbsp; <span class="body">28 kb</span></div>
+          <div style="margin-top: 8px;"><span class="caption">ADDED</span> &nbsp;&nbsp; <span class="body">may 24, 2026</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">FRAME · 1px border for a viewer / artifact</div>
+        <div style="border: 1px solid var(--ink); padding: 16px; margin-top: 12px;">
+          <div class="body">a contained moment.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">CROP MARKS · for the page itself</div>
+        <div style="position: relative; height: 80px; border: 0;">
+          <span class="crop" style="position: absolute; top: 0; left: 0;"></span>
+          <span class="crop" style="position: absolute; top: 0; right: 0; border-left: 0; border-bottom: 0; border-right: 1px solid var(--ink); border-top: 1px solid var(--ink);"></span>
+          <span class="crop" style="position: absolute; bottom: 0; left: 0; border-right: 0; border-top: 0; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink);"></span>
+          <span class="crop" style="position: absolute; bottom: 0; right: 0; border-left: 0; border-top: 0; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink);"></span>
+          <div class="body" style="position: absolute; inset: 0; display: grid; place-items: center;">page · 03 / 06</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">CARET · for live focus and search</div>
+        <div class="hstack" style="margin-top: 24px;">
+          <span class="body">&gt;</span>
+          <span class="body">search archive</span>
+          <span style="display: inline-block; width: 8px; height: 16px; background: var(--ink); align-self: center; animation: blink 1s steps(2) infinite;"></span>
+        </div>
+      </div>
+    </div>
+
+    <style>@keyframes blink { 50% { opacity: 0; } }</style>
+  </section>
+
+
+  <!-- =========================================================
+       § 6  ·  THE CHORD CHART — every legal combination, once
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 6</span></div>
+      <div class="sec-ttl"><span class="caption">CHORD CHART · all legal compositions</span></div>
+    </div>
+
+    <p class="mute body" style="max-width: 64ch; margin-bottom: 24px; line-height: 1.7;">
+      Every line of type in the product is one of the seven combinations
+      below. Anything else is either a bug or a request to extend the
+      programme. To extend the programme is itself a decision; this page
+      stays short, by design.
+    </p>
+
+    <div class="chord">
+      <div>
+        <div class="tag">01 · a · lower · ink</div>
+        <div class="body">item names, sentences, numbers to read.</div>
+        <div class="label">role: BODY</div>
+      </div>
+      <div>
+        <div class="tag">02 · a · lower · mute</div>
+        <div class="body mute">secondary copy, captions under figures.</div>
+        <div class="label">role: BODY (soft)</div>
+      </div>
+      <div>
+        <div class="tag">03 · a · UPPER · ink</div>
+        <div class="caption">PUBLIC · 19 ITEMS</div>
+        <div class="label">role: CAPTION</div>
+      </div>
+      <div>
+        <div class="tag">04 · a · UPPER · mute</div>
+        <div class="label">DIMENSIONS · TAGS · NAV</div>
+        <div class="label">role: LABEL</div>
+      </div>
+      <div>
+        <div class="tag">05 · b · lower · ink</div>
+        <div class="display" style="font-size: 22px;">a private archive.</div>
+        <div class="label">role: DISPLAY</div>
+      </div>
+      <div>
+        <div class="tag">06 · b · lower · mute</div>
+        <div class="display" style="font-size: 22px; color: var(--mute);">whispered display.</div>
+        <div class="label">role: DISPLAY (soft) — rare</div>
+      </div>
+      <div>
+        <div class="tag">07 · monospace numerals</div>
+        <div class="body" style="font-variant-numeric: tabular-nums;">142 ITEMS · 08 COLLECTIONS</div>
+        <div class="label">numerals always tabular</div>
+      </div>
+      <div style="background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,0.05) 6px 7px);">
+        <div class="tag">08 · refused combinations</div>
+        <div class="body mute">b · UPPER · anything ⌀</div>
+        <div class="label">see § 7</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 7  ·  FORBIDDEN
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 7</span></div>
+      <div class="sec-ttl"><span class="caption">FORBIDDEN · what the programme refuses</span></div>
+    </div>
+
+    <div class="forbidden">
+      <div class="row first">
+        <span class="x">×</span>
+        <div>
+          <div class="body">a <span class="ex-bold">bold</span> word in running text</div>
+          <div class="label" style="margin-top: 4px;">no second weight. emphasis lives in [ brackets ] or on its own line.</div>
+        </div>
+      </div>
+      <div class="row first">
+        <span class="x">×</span>
+        <div>
+          <div class="body">a quietly <span class="ex-ital">italic</span> aside</div>
+          <div class="label" style="margin-top: 4px;">no italic. asides are set on their own line, in mute.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body">an <span class="ex-color">accent colour</span> for delight</div>
+          <div class="label" style="margin-top: 4px;">no third value. three values is enough.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body">a <span class="ex-size">third size</span> in the middle</div>
+          <div class="label" style="margin-top: 4px;">no 16, no 20, no 24. only 13 and 28.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body">a <span class="ex-font">second family</span></div>
+          <div class="label" style="margin-top: 4px;">no serif for warmth. no display for moments. one family.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body"><span class="ex-track">L  E  T  T  E  R  S</span> spaced for drama</div>
+          <div class="label" style="margin-top: 4px;">tracking is fixed: 0 below, 0.06em above. no other values.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body">Title Case For Important Things</div>
+          <div class="label" style="margin-top: 4px;">it's UPPER for roles or lower for content. nothing in between.</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="x">×</span>
+        <div>
+          <div class="body" style="text-decoration: underline;">underlines for links</div>
+          <div class="label" style="margin-top: 4px;">links are unstyled in flow; in nav, [ brackets ] mark the active.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 8  ·  APPLICATIONS — real screens, rebuilt under the programme
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 8</span></div>
+      <div class="sec-ttl"><span class="caption">APPLICATIONS · the programme in use</span></div>
+    </div>
+
+    <p class="mute body" style="max-width: 64ch; margin-bottom: 32px; line-height: 1.7;">
+      Below: the components from the archive&apos;s own interface, set under
+      the programme. Each one identifies its roles explicitly. No element uses
+      a size, weight, or value not listed in §1-§4.
+    </p>
+
+    <!-- APP 1 · header bar -->
+    <div class="vstack-2" style="margin-bottom: 56px;">
+      <div class="hstack-l">
+        <span class="caption">APP · 01</span>
+        <span class="label">application bar (every page)</span>
+      </div>
+      <div class="demo-bar">
+        <div class="hstack">
+          <span style="width: 10px; height: 10px; background: var(--ink); align-self: center;"></span>
+          <span class="caption">LINK COLLECTOR</span>
+        </div>
+        <div class="nav">
+          <span class="label">library</span>
+          <span class="label on" style="color: var(--ink);">collections</span>
+          <span class="label">search</span>
+          <span class="label">profile</span>
+        </div>
+        <div class="right hstack">
+          <span class="label">1010   0101   1010</span>
+          <span style="border: 1px solid var(--ink); padding: 4px 8px; display: inline-flex; align-items: center;">+</span>
+        </div>
+      </div>
+      <div class="hstack-l">
+        <span class="label">brand → CAPTION</span>
+        <span class="label">nav (inactive) → LABEL</span>
+        <span class="label">nav (active) → LABEL · ink · brackets</span>
+        <span class="label">meta → LABEL</span>
+      </div>
+    </div>
+
+    <!-- APP 2 · item card -->
+    <div class="vstack-2" style="margin-bottom: 56px;">
+      <div class="hstack-l">
+        <span class="caption">APP · 02</span>
+        <span class="label">item card (library grid)</span>
+      </div>
+      <div class="app-block">
+        <span class="corner label">CARD · 220 × auto</span>
+        <div class="hstack-l" style="gap: 48px;">
+          <div class="demo-card">
+            <div class="art art-svg">
+              <svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="0.7" style="width:100%; height:100%;">
+                <g>
+                  <polyline points="0,40 18,32 36,44 54,28 72,46 90,30 108,42 126,26 144,40 162,32 180,44 198,28" />
+                  <polyline points="0,52 18,44 36,56 54,40 72,58 90,42 108,54 126,38 144,52 162,44 180,56 198,40" />
+                  <polyline points="0,64 18,56 36,68 54,52 72,70 90,54 108,66 126,50 144,64 162,56 180,68 198,52" />
+                  <polyline points="0,76 18,68 36,80 54,64 72,82 90,66 108,78 126,62 144,76 162,68 180,80 198,64" />
+                </g>
+              </svg>
+            </div>
+            <div class="vstack-1">
+              <div class="l1">plot_01.png</div>
+              <div class="l2"><span>IMAGE · 512 × 342</span><span>MAY 24</span></div>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <div class="art art-svg">
+              <svg viewBox="0 0 120 120" style="width: 80%; height: 80%;">
+                <defs>
+                  <radialGradient id="dc1" cx="35%" cy="35%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient>
+                  <pattern id="dt1" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.9" fill="currentColor"/></pattern>
+                  <mask id="m1"><rect width="120" height="120" fill="url(#dc1)"/></mask>
+                </defs>
+                <circle cx="60" cy="60" r="54" fill="url(#dt1)" mask="url(#m1)"/>
+              </svg>
+            </div>
+            <div class="vstack-1">
+              <div class="l1">circle_study.png</div>
+              <div class="l2"><span>IMAGE · 512 × 512</span><span>MAY 21</span></div>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <div class="art art-svg" style="display: flex; align-items: center; justify-content: center;">
+              <pre style="font-family: var(--family); font-size: 11px; line-height: 1.35; margin: 0;">&gt; DIR SYSTEM
+.
+..
+CONFIG    SYS
+COMMAND   COM
+FORMAT    COM
+&gt;</pre>
+            </div>
+            <div class="vstack-1">
+              <div class="l1">terminal_01.png</div>
+              <div class="l2"><span>IMAGE · 512 × 342</span><span>MAY 12</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hstack-l">
+        <span class="label">name → BODY (a · lower · ink)</span>
+        <span class="label">meta → LABEL (a · UPPER · mute)</span>
+        <span class="label">no third line. no second weight.</span>
+      </div>
+    </div>
+
+
+    <!-- APP 3 · detail page -->
+    <div class="vstack-2" style="margin-bottom: 56px;">
+      <div class="hstack-l">
+        <span class="caption">APP · 03</span>
+        <span class="label">item detail (inspector pane)</span>
+      </div>
+      <div class="app-block">
+        <span class="corner label">DETAIL · INSPECTOR</span>
+        <div class="grid">
+          <div class="col-7" style="border-right: 1px solid var(--ink); padding-right: 32px;">
+            <div style="border: 1px solid var(--ink); height: 280px; display: grid; place-items: center; color: var(--ink);">
+              <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.2" style="width: 70%; height: 70%;">
+                <rect x="20" y="14" width="48" height="26"/>
+                <rect x="150" y="14" width="48" height="26"/>
+                <rect x="20" y="74" width="48" height="26"/>
+                <rect x="150" y="74" width="48" height="26"/>
+                <path d="M68 27 C 100 27, 120 27, 150 27"/>
+                <path d="M68 87 C 100 87, 120 87, 150 87"/>
+                <path d="M44 40 C 44 60, 174 50, 174 74"/>
+              </svg>
+            </div>
+            <div class="hstack" style="margin-top: 16px; justify-content: center;">
+              <span class="label">[ − ]</span>
+              <span class="caption">100%</span>
+              <span class="label">[ + ]</span>
+            </div>
+          </div>
+          <div class="col-5 demo-detail" style="padding-left: 32px;">
+            <div class="label" style="margin-bottom: 16px;">ITEM</div>
+            <h2>structure_02.png</h2>
+            <dl class="kv">
+              <dt class="label">TYPE</dt><dd class="body">image</dd>
+              <dt class="label">DIMENSIONS</dt><dd class="body">640 × 480</dd>
+              <dt class="label">SIZE</dt><dd class="body">14 kb</dd>
+              <dt class="label">ADDED</dt><dd class="body">may 22, 2026 · 18:02</dd>
+              <dt class="label">COLLECTION</dt><dd class="body">research</dd>
+            </dl>
+            <div class="ru-d" style="margin-top: 24px; padding-top: 16px;">
+              <div class="label" style="margin-bottom: 8px;">TAGS</div>
+              <div class="hstack">
+                <span class="pill">SYSTEM</span>
+                <span class="pill">DIAGRAM</span>
+                <span class="pill">STRUCTURE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hstack-l">
+        <span class="label">title → DISPLAY (only one)</span>
+        <span class="label">keys → LABEL</span>
+        <span class="label">values → BODY</span>
+        <span class="label">section heads → LABEL · margin-bottom 8</span>
+      </div>
+    </div>
+
+
+    <!-- APP 4 · list row -->
+    <div class="vstack-2" style="margin-bottom: 56px;">
+      <div class="hstack-l">
+        <span class="caption">APP · 04</span>
+        <span class="label">list view (the same items, denser)</span>
+      </div>
+      <div class="app-block">
+        <span class="corner label">LIST · TABULAR</span>
+        <div class="demo-list" style="border-bottom: 1px solid var(--ink);">
+          <span class="lh"></span>
+          <span class="lh">NAME</span>
+          <span class="lh">TYPE</span>
+          <span class="lh">DIMENSIONS</span>
+          <span class="lh" style="text-align: right;">DATE</span>
+        </div>
+        <div class="demo-list">
+          <span class="label">001</span>
+          <span class="body">plot_01.png</span>
+          <span class="label">IMAGE</span>
+          <span class="label">512 × 342</span>
+          <span class="label" style="text-align: right;">MAY 24</span>
+        </div>
+        <div class="demo-list">
+          <span class="label">002</span>
+          <span class="body">quote_safer.txt</span>
+          <span class="label">TEXT</span>
+          <span class="label">—</span>
+          <span class="label" style="text-align: right;">MAY 23</span>
+        </div>
+        <div class="demo-list">
+          <span class="label">003</span>
+          <span class="body">structure_02.png</span>
+          <span class="label">IMAGE</span>
+          <span class="label">640 × 480</span>
+          <span class="label" style="text-align: right;">MAY 22</span>
+        </div>
+        <div class="demo-list" style="border-bottom: 0;">
+          <span class="label">004</span>
+          <span class="body">pdp11_handbook.pdf</span>
+          <span class="label">FILE</span>
+          <span class="label">—</span>
+          <span class="label" style="text-align: right;">MAY 18</span>
+        </div>
+      </div>
+      <div class="hstack-l">
+        <span class="label">column heads → LABEL</span>
+        <span class="label">numerals → LABEL · tabular</span>
+        <span class="label">name (the readable thing) → BODY</span>
+      </div>
+    </div>
+
+
+    <!-- APP 5 · collection card -->
+    <div class="vstack-2" style="margin-bottom: 56px;">
+      <div class="hstack-l">
+        <span class="caption">APP · 05</span>
+        <span class="label">collection tile (channels)</span>
+      </div>
+      <div class="grid">
+        <div class="col-4">
+          <div style="border: 1px solid var(--ink); padding: 24px; min-height: 240px; display: flex; flex-direction: column;">
+            <div class="body">research</div>
+            <div class="label" style="margin-top: 4px;">38 ITEMS</div>
+            <div class="ru-d" style="margin-top: 16px; padding-top: 16px; flex: 1;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 100%;">
+                <div style="display: grid; place-items: center; color: var(--ink);">
+                  <svg viewBox="0 0 60 30" stroke="currentColor" fill="none" stroke-width="0.6" style="width: 100%; height: 100%;">
+                    <polyline points="0,15 8,8 16,18 24,6 32,16 40,8 48,18 60,10"/>
+                    <polyline points="0,22 8,16 16,24 24,12 32,22 40,14 48,24 60,16"/>
+                  </svg>
+                </div>
+                <div style="display: grid; place-items: center; color: var(--ink);">
+                  <svg viewBox="0 0 60 30" stroke="currentColor" fill="none" stroke-width="0.9" style="width: 80%; height: 80%;">
+                    <rect x="4" y="4" width="14" height="10"/><rect x="42" y="4" width="14" height="10"/>
+                    <rect x="4" y="18" width="14" height="10"/><rect x="42" y="18" width="14" height="10"/>
+                    <path d="M18 9 H 42"/><path d="M18 23 H 42"/>
+                  </svg>
+                </div>
+                <div style="display: grid; place-items: center; color: var(--ink);">
+                  <svg viewBox="0 0 60 30" style="width: 70%; height: 70%;">
+                    <defs><pattern id="dt2" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.5" fill="currentColor"/></pattern></defs>
+                    <circle cx="30" cy="15" r="13" fill="url(#dt2)"/>
+                  </svg>
+                </div>
+                <div style="display: grid; place-items: center; color: var(--ink);">
+                  <svg viewBox="0 0 60 30" stroke="currentColor" fill="none" stroke-width="0.8" style="width: 90%; height: 90%;">
+                    <path d="M2 22 H 16 V 8 H 28 V 22 H 40 V 14 H 58"/>
+                    <circle cx="22" cy="14" r="1.5" fill="currentColor"/>
+                    <circle cx="38" cy="18" r="1.5" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+              <span class="label">PRIVATE</span>
+              <span class="label">MAY 22, 2026</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div style="border: 1px solid var(--ink); padding: 24px; min-height: 240px; display: flex; flex-direction: column;">
+            <div class="body">print</div>
+            <div class="label" style="margin-top: 4px;">19 ITEMS</div>
+            <div class="ru-d" style="margin-top: 16px; padding-top: 16px; flex: 1; display: grid; place-items: center;">
+              <span class="label mute" style="color: var(--mute);">— PREVIEW —</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+              <span class="caption">PUBLIC</span>
+              <span class="label">MAY 21, 2026</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div style="border: 1px dashed var(--ink); padding: 24px; min-height: 240px; display: grid; place-items: center; text-align: center;">
+            <div>
+              <div class="display" style="font-size: 28px;">+</div>
+              <div class="label" style="margin-top: 8px;">NEW COLLECTION</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hstack-l">
+        <span class="label">name → BODY (a · lower · ink)</span>
+        <span class="label">count → LABEL</span>
+        <span class="label">privacy (PUBLIC) → CAPTION · private → LABEL</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 9  ·  BEFORE / AFTER — a real page proved
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 9</span></div>
+      <div class="sec-ttl"><span class="caption">PROOF · the same item, before & after the programme</span></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-pane">
+        <div class="tag"><span>BEFORE</span><span>6 SIZES · 3 WEIGHTS · 5 ROLES</span></div>
+        <div style="font-family: var(--family);">
+          <div style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a8a85; margin-bottom: 8px;">ITEM</div>
+          <div style="font-size: 22px; font-weight: 600; margin-bottom: 6px;">structure_02.png</div>
+          <div style="font-size: 12px; color: #555; font-style: italic; margin-bottom: 16px;">a system diagram</div>
+          <div style="font-size: 14px; font-weight: 500;">Type · <span style="font-weight: 400;">Image</span></div>
+          <div style="font-size: 14px; font-weight: 500;">Dimensions · <span style="font-weight: 400;">640 × 480</span></div>
+          <div style="font-size: 14px; font-weight: 500;">Added · <span style="font-weight: 400;">May 22, 2026</span></div>
+          <div style="margin-top: 14px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #b03020;">TAGS</div>
+          <div style="margin-top: 8px;">
+            <span style="font-size: 11px; background: #111; color: #fff; padding: 2px 6px; border-radius: 3px;">SYSTEM</span>
+            <span style="font-size: 11px; background: #111; color: #fff; padding: 2px 6px; border-radius: 3px;">DIAGRAM</span>
+          </div>
+        </div>
+        <div style="margin-top: 24px;" class="label mute">issues: 6 type sizes, two weights, italic, color accent, rounded chip — six unrelated decisions in one panel.</div>
+      </div>
+      <div class="proof-pane">
+        <div class="tag"><span>AFTER</span><span>2 SIZES · 1 WEIGHT · 4 ROLES</span></div>
+        <div class="label" style="margin-bottom: 16px;">ITEM</div>
+        <h2 class="display" style="font-size: 28px; font-weight: 400; margin: 0;">structure_02.png</h2>
+        <div class="body mute" style="margin-top: 8px;">a system diagram.</div>
+        <dl class="kv" style="margin-top: 24px;">
+          <dt class="label">TYPE</dt><dd class="body">image</dd>
+          <dt class="label">DIMENSIONS</dt><dd class="body">640 × 480</dd>
+          <dt class="label">ADDED</dt><dd class="body">may 22, 2026</dd>
+        </dl>
+        <div class="ru-d" style="margin-top: 24px; padding-top: 16px;">
+          <div class="label" style="margin-bottom: 8px;">TAGS</div>
+          <div class="hstack">
+            <span class="pill">SYSTEM</span>
+            <span class="pill">DIAGRAM</span>
+          </div>
+        </div>
+        <div style="margin-top: 24px;" class="label">result: one display, one body line (mute), four label/value pairs, two tag chips. Six elements. One decision.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       § 10  ·  TO EXTEND THE PROGRAMME
+       ========================================================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num"><span class="label">§ 10</span></div>
+      <div class="sec-ttl"><span class="caption">EXTENSION · before adding anything, ask</span></div>
+    </div>
+    <div class="grid">
+      <div class="col-7 vstack-3">
+        <p class="display" style="font-size: 24px; max-width: 22ch;">no new size, weight, value, or role enters the system without first defeating a question.</p>
+        <ol class="vstack-2 body" style="max-width: 60ch; line-height: 1.7;">
+          <li><span class="caption">01 ·</span> can the role be expressed by an existing combination?</li>
+          <li><span class="caption">02 ·</span> can position, space, or a rule do the work instead?</li>
+          <li><span class="caption">03 ·</span> is this an exception that appears only on one page?</li>
+          <li><span class="caption">04 ·</span> would removing the case (UPPER ↔ lower) recover the hierarchy?</li>
+          <li><span class="caption">05 ·</span> would removing the role from existence simplify three other screens?</li>
+        </ol>
+        <p class="mute body" style="max-width: 60ch; line-height: 1.7;">
+          If a new variable survives all five questions, it joins the
+          programme. It is then named, given a role, added to the chord chart
+          in §6, and propagated. The programme is the only allowed source of
+          type. There are no local exceptions.
+        </p>
+      </div>
+      <div class="col-4" style="grid-column: 9 / span 4;">
+        <div class="spec">
+          <span class="corner">SIGN-OFF</span>
+          <div class="vstack-3" style="margin-top: 24px;">
+            <div class="label">REV 01 · DRAFT</div>
+            <div class="body">— A. Private</div>
+            <div class="body">— G.</div>
+            <div class="body">26 MAY 26</div>
+          </div>
+          <div class="label" style="margin-top: auto;">FILED IN /private/programmes/01</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+<!-- =========================================================
+     COLOPHON
+     ========================================================= -->
+<div class="colophon">
+  <div class="col-3"><span class="label">PROGRAMME № 1</span></div>
+  <div class="col-3"><span class="label">REV 01 · MAY 26 / 26</span></div>
+  <div class="col-3"><span class="label">FOR image-collector</span></div>
+  <div class="col-3" style="text-align: right;"><span class="label">PAGE END / 06</span></div>
+</div>
+
+</body>
+</html>
