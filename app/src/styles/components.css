@@ -10,7 +10,7 @@
   align-items: center;
   gap: var(--u);
   padding: 8px 12px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   background: transparent;
   color: var(--ink);
   font-size: var(--a);
@@ -18,17 +18,17 @@
   letter-spacing: var(--tracking);
   transition: background 100ms, color 100ms;
 }
-.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
 .btn.icon-btn { padding: 6px 8px; }
 .btn.ghost { border-color: transparent; }
-.btn.ghost:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: transparent; color: var(--ink); border-color: var(--ink); border: 2px solid var(--ink); }
 
 /* ── tag / pill ────────────────────────────────────────── */
 .tag {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   font-size: var(--a);
   text-transform: uppercase;
   letter-spacing: var(--tracking);
@@ -36,14 +36,14 @@
   color: var(--ink);
   cursor: pointer;
 }
-.tag:hover, .tag.on { background: var(--ink); color: var(--paper); }
+.tag:hover, .tag.on { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
 .tag.dashed { border-style: dashed; }
 
 /* ── input ─────────────────────────────────────────────── */
 .input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   background: transparent;
   outline: none;
 }
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 8px;
   padding: 5px 10px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   text-transform: uppercase;
   letter-spacing: var(--tracking);
 }
@@ -109,7 +109,7 @@
 }
 .metabar .view-toggle button {
   padding: 5px 10px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   text-transform: uppercase;
   letter-spacing: var(--tracking);
 }
@@ -121,7 +121,7 @@
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   background: var(--paper);
   min-width: 200px;
   z-index: 20;
@@ -145,7 +145,7 @@
 .grid.dense  { grid-template-columns: repeat(6, 1fr); gap: var(--u6) var(--u4); }
 .grid.list   { grid-template-columns: 1fr; gap: 0; }
 
-.item { cursor: pointer; position: relative; border-bottom: 1px dotted var(--mute); padding-bottom: calc(var(--u3) - 1px); opacity: 0.6; transition: opacity 120ms; }
+.item { cursor: pointer; position: relative; border-bottom: 2px dotted var(--mute); padding-bottom: calc(var(--u3) - 2px); opacity: 0.6; transition: opacity 120ms; }
 .item:hover { border-bottom: 2px solid var(--ink); padding-bottom: calc(var(--u3) - 2px); opacity: 1; }
 .item .frame {
   height: 160px;
@@ -245,7 +245,7 @@
   margin-top: var(--u3);
 }
 .detail .viewer {
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   min-height: 540px;
   display: flex; align-items: center; justify-content: center;
   padding: var(--u4);
@@ -258,7 +258,7 @@
 }
 .detail .zoom button {
   width: 24px; height: 24px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   display: inline-flex; align-items: center; justify-content: center;
 }
 
@@ -282,7 +282,7 @@
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .notebox {
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   padding: 14px 16px;
   min-height: 96px;
 }
@@ -294,7 +294,7 @@
   gap: var(--u4);
 }
 .coll-card {
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   padding: var(--u3);
   cursor: pointer;
   display: flex; flex-direction: column;
@@ -372,7 +372,7 @@
 }
 .modal {
   background: var(--paper);
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   width: min(720px, 100%);
   padding: var(--u4);
   position: relative;
@@ -380,7 +380,7 @@
 .modal .modal-x {
   position: absolute; top: 12px; right: 12px;
   width: 24px; height: 24px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   display: inline-flex; align-items: center; justify-content: center;
 }
 .modal h3 {
@@ -420,7 +420,7 @@
 /* ── search ─────────────────────────────────────────────── */
 .search-bar {
   display: flex; align-items: center;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   margin: var(--u2) 0 var(--u3);
 }
 .search-bar .prompt {
@@ -461,7 +461,7 @@
 }
 .avatar {
   width: 180px; height: 180px;
-  border: 1px solid var(--ink);
+  border: 2px dotted var(--mute);
   display: flex; align-items: center; justify-content: center;
   color: var(--ink);
 }
