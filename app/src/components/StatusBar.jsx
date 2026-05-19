@@ -22,7 +22,6 @@ export default function StatusBar() {
   return (
     <footer className="statusbar">
       <div className="left">
-        <span className="dot"></span>
         <span className="label">{leftLabel}</span>
       </div>
       <div className="center label">
