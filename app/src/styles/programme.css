@@ -1,0 +1,98 @@
+/* ============================================================
+   programme.css — Programme № 1
+   1 family · 1 weight · 2 sizes · 2 cases · 3 values · 4 roles
+   ============================================================ */
+
+:root {
+  --paper: #f4f1ea;
+  --ink:   #111111;
+  --mute:  #8a8a85;
+  --rule:  #111111;
+  --hover: #00000010;
+
+  /* the only sizes */
+  --a: 13px;
+  --b: 28px;
+
+  /* the only spacing currency */
+  --u: 8px;
+  --u2: 16px;
+  --u3: 24px;
+  --u4: 32px;
+  --u6: 48px;
+  --u8: 64px;
+
+  --tracking: 0.06em;
+  --leading: 1.5;
+  --family: "Berkeley Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  --pad: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--family);
+  font-weight: 400;
+  font-size: var(--a);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+a, button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+ul, ol, dl, p, h1, h2, h3, h4 { margin: 0; padding: 0; font-weight: 400; font-size: inherit; }
+ul, ol { list-style: none; }
+
+input, textarea {
+  font: inherit;
+  font-size: var(--a);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* =========================================================
+   the four roles. nothing else has font-size or font-weight.
+   ========================================================= */
+.body    { font-size: var(--a); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.label   { font-size: var(--a); color: var(--mute); text-transform: uppercase; letter-spacing: var(--tracking); }
+.caption { font-size: var(--a); color: var(--ink);  text-transform: uppercase; letter-spacing: var(--tracking); }
+.display { font-size: var(--b); color: var(--ink); line-height: 1.2; letter-spacing: -0.005em; }
+.display.mute { color: var(--mute); }
+
+/* paper grain */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+body > * { position: relative; z-index: 2; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--ink); }
+::-webkit-scrollbar-track { background: transparent; }
