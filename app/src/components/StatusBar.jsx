@@ -23,7 +23,7 @@ export default function StatusBar() {
     <footer className="statusbar">
       <div className="left">
         <span className="dot"></span>
-        <span className="badge label">{leftLabel}</span>
+        <span className="label">{leftLabel}</span>
       </div>
       <div className="center label">
         <span className="dot"></span>

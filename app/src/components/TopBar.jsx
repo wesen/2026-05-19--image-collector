@@ -15,7 +15,6 @@ export default function TopBar() {
   return (
     <header className="topbar">
       <div className="brand caption">
-        <span className="sq"></span>
         <span>LINK-COLLECTOR</span>
       </div>
       <nav className="nav">
