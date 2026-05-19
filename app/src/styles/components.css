@@ -145,7 +145,7 @@
 .grid.dense  { grid-template-columns: repeat(6, 1fr); gap: var(--u6) var(--u4); }
 .grid.list   { grid-template-columns: 1fr; gap: 0; }
 
-.item { cursor: pointer; position: relative; }
+.item { cursor: pointer; position: relative; border-bottom: 1px dashed var(--ink); padding-bottom: var(--u3); }
 .item .frame {
   height: 160px;
   display: flex; align-items: center; justify-content: center;
