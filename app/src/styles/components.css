@@ -113,7 +113,7 @@
   text-transform: uppercase;
   letter-spacing: var(--tracking);
 }
-.metabar .view-toggle button.on { background: var(--ink); color: var(--paper); }
+.metabar .view-toggle button.on { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
 
 /* ── sort dropdown ──────────────────────────────────────── */
 .dropdown {
@@ -134,7 +134,7 @@
   text-transform: uppercase;
   letter-spacing: var(--tracking);
 }
-.dropdown button.on { background: var(--ink); color: var(--paper); }
+.dropdown button.on { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
 
 /* ── items grid ─────────────────────────────────────────── */
 .grid {
