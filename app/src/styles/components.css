@@ -83,8 +83,6 @@
   display: inline-flex; align-items: center; gap: var(--u2);
   justify-self: end;
 }
-.topbar .right .dots { display: inline-flex; gap: 4px; }
-.topbar .right .dots i { width: 7px; height: 7px; background: var(--ink); display: inline-block; }
 
 /* ── metabar ─────────────────────────────────────────────── */
 .metabar {

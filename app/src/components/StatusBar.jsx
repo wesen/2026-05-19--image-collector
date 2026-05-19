@@ -26,12 +26,9 @@ export default function StatusBar() {
         <span className="badge label">{leftLabel}</span>
       </div>
       <div className="center label">
-        <span>/  /  /  /  /  /  /</span>
         <span className="dot"></span>
         <span className="dot" style={{ background: '#8a8a85' }}></span>
         <span className="dot"></span>
-        <span>+</span>
-        <span>·  ·  ·  ·  ·  ·  ·</span>
       </div>
       <div className="right label">TOTAL {String(total).padStart(3,'0')} ITEMS · PAGE {pageLabel}</div>
     </footer>

@@ -31,8 +31,6 @@ export default function TopBar() {
         ))}
       </nav>
       <div className="right">
-        <span className="label">1010   0101   1010</span>
-        <span className="dots"><i></i><i></i><i></i><i></i></span>
         <button className="btn icon-btn" title="Add" onClick={() => dispatch(openUploadModal())}>
           + ADD
         </button>

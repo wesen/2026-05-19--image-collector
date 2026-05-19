@@ -1,5 +1,5 @@
 /* ============================================================
-   layout.css — app shell, page, rules, crops, decorations
+   layout.css — app shell, page, rules, crops
    ============================================================ */
 
 .app {
@@ -17,26 +17,12 @@
 .hr      { border-top: 1px solid var(--ink); }
 .hr.d    { border-top: 1px dashed var(--ink); }
 
-/* corner crop marks */
+/* corner crop marks — print registration */
 .crop { position: absolute; width: 14px; height: 14px; border: 1px solid var(--ink); }
 .crop.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
 .crop.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
 .crop.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
 .crop.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
-
-/* margin decorations */
-.deco {
-  position: absolute;
-  font-size: var(--a);
-  letter-spacing: var(--tracking);
-  text-transform: uppercase;
-  color: var(--ink);
-  pointer-events: none;
-  white-space: pre;
-  font-family: var(--family);
-}
-.deco.mute { color: var(--mute); }
-.smudge { position: absolute; pointer-events: none; opacity: 0.7; }
 
 /* stack helpers */
 .vstack-1 > * + * { margin-top: 8px; }
