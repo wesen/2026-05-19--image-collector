@@ -227,7 +227,6 @@
 .statusbar {
   margin-top: var(--u8);
   padding-top: var(--u3);
-  border-top: 1px solid var(--ink);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: var(--u3);

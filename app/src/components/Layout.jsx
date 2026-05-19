@@ -9,7 +9,6 @@ export default function Layout() {
     <div className="app">
       <MarginDecor />
       <TopBar />
-      <div className="rule"></div>
       <main className="page">
         <Outlet />
       </main>
