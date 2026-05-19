@@ -129,3 +129,98 @@ there are no ambiguous "figure it out" gaps.
 - Implementation guide: 51KB, ~1500 lines
 - Design system doc: 5KB
 - Related files: 10 (8 prototype files + 2 font files)
+
+## Step 2: Full Application Build
+
+### Prompt Context
+
+**User prompt (verbatim):** (see Step 1)
+
+**Assistant interpretation:** Implement the entire application from the implementation guide, commit at intervals, keep the diary.
+
+**Inferred user intent:** Get a working, visually correct app that matches the v2 prototype, with all screens functional, not just a design document.
+
+**Commit (code):** c839011 — "IC-001: Scaffold React/RTK-Query/Vite app with all screens"
+**Commit (code):** c4309fe — "IC-001: Clean up Vite template files, fix title, add unit tests"
+**Commit (code):** f8731ce — "IC-001: Add .gitignore for playwright artifacts and screenshots"
+
+### What I did
+
+- Scaffolded Vite + React project with `npm create vite@latest app -- --template react`
+- Installed @reduxjs/toolkit, react-redux, react-router-dom, vitest, testing-library
+- Copied Berkeley Mono woff2 (4 files: Regular, Bold, Oblique, Bold-Oblique) to `app/public/fonts/`
+- Wrote `fonts.css` with 4 `@font-face` declarations using `font-display: swap`
+- Wrote `programme.css` — all CSS custom properties from v2 prototype, 4 role classes, body reset, paper grain, selection style
+- Wrote `layout.css` — .app shell, .rule variants (solid/dashed/dotted), .crop marks, .deco, .smudge, stack helpers
+- Wrote `components.css` — 800+ lines covering: .btn, .tag, .input, .badge, .topbar, .nav, .metabar, .dropdown, .grid (sparse/dense/list), .item, .statusbar, .detail, .kv, .coll-grid, .coll-card, .modal, .dropzone, .search-bar, .filters, .profile-head, .activity, .empty, .back, .page-h
+- Configured Redux store with `apiSlice` middleware and `uiReducer`
+- Wrote `apiSlice.js` with 11 endpoints: getItems, getItem, createItem, updateItem, deleteItem, getCollections, getCollection, createCollection, updateCollection, searchItems, getUser
+- Built Express mock API server with 11 routes serving prototype data as JSON
+- Configured Vite proxy (`/api` → `localhost:3001`)
+- Ported all 16 Art components from `placeholders.jsx` to `src/art/index.jsx` as ES modules with pre-generated random positions
+- Built Layout component (TopBar + StatusBar + MarginDecor + Outlet) with React Router
+- Built 6 route components: GridView, DetailView, CollectionsView, CollectionDetail, SearchView, ProfileView
+- Built UploadModal (2-step wizard), EmptyState, MetaBar with SortDropdown and ViewToggle
+- Built MarginDecor with deterministic positions (seeded pseudo-random for SVG elements)
+- Wrote 6 unit tests for UI reducer — all passing
+- Verified all screens visually via Playwright + VLM analysis
+- 3 git commits with clean messages
+
+### Why
+
+The implementation guide was the blueprint. I followed the Phase 1–5 order: foundation → components → data layer → core screens → collections/search. This worked because each phase builds on the previous, and I could verify incrementally (build passes → dev server renders → screenshots confirm).
+
+### What worked
+
+- The programme CSS ported directly from `styles-v2.css` — every CSS custom property, every class mapped 1:1.
+- RTK Query's `providesTags` / `invalidatesTags` design means the API layer works declaratively. No manual refetch code anywhere.
+- Pre-generating the SVG random positions in MarginDecor prevents the strict-mode double-render flicker from `Math.random()`.
+- Vite build succeeded on first attempt after fixing import paths.
+- VLM visual analysis confirmed all screens render correctly.
+
+### What didn't work
+
+- **Import path errors**: `Layout.jsx` imported `./components/TopBar` instead of `./TopBar`, and `ItemsGrid.jsx` imported `../art` instead of `../../art`. Caught by the build, not by the dev server (Vite resolves differently in dev vs build). Lesson: always run `vite build` after adding new files.
+- **Detail view art not showing**: The inner `transform: scale()` wrapper div had no `width: 100%` or `height: 100%`, so it collapsed. Fixed by adding explicit dimensions to the flex container.
+- **Mock server ESM import**: `data.js` used `module.exports` but the server uses `"type": "module"` in package.json. Had to change to `export` syntax.
+
+### What I learned
+
+- Always run `vite build` after adding files — Vite dev server resolves imports more loosely than the production build.
+- The prototype's CSS is almost entirely portable. The only changes needed were: `--family` value from IBM Plex Mono to Berkeley Mono, and removing the Google Fonts `<link>` tags.
+- React Router v7's `NavLink` with `className` as a function is the cleanest way to handle active tab styling.
+- RTK Query hooks like `useGetItemsQuery()` return `{ data, isLoading }` — the `data` shape matches the API response exactly, so `data.items` works out of the box.
+
+### What was tricky to build
+
+- The MarginDecor SVG elements used `Math.random()` in the prototype for halftone dots and scatter patterns. In React 18 strict mode, components render twice, causing different random positions each time. The fix was to pre-generate positions using a deterministic function (`Math.sin(i * constant)`) at module level, so the same positions appear on every render.
+- The sort dropdown positioning (`position: absolute; left: 50%; transform: translateX(-50%)`) works but can clip if the viewport is narrow. This matches the prototype behavior.
+
+### What warrants a second pair of eyes
+
+- The StatusBar calls `useGetItemsQuery()` on every page — this means items are fetched on every route change. RTK Query caches the result, so no extra network requests, but it's worth confirming the cache behavior is correct.
+- The UploadModal's `handleSave` calls `createItem()` but doesn't handle the error case. Should add error handling.
+- The SearchView does client-side filtering instead of server-side. This works for 16 items but won't scale. The `useSearchItemsQuery` endpoint exists but isn't used yet.
+
+### What should be done in the future
+
+- Wire `useSearchItemsQuery` for server-side search (currently filtering client-side)
+- Add error handling for mutations (upload, edit, delete)
+- Add loading skeletons for async screens
+- Consider responsive design (the prototype is desktop-only)
+- Add ESLint rule to enforce programme compliance
+
+### Code review instructions
+
+- Start at `app/src/main.jsx` → trace the Provider → Router → Layout → Outlet chain
+- Check `app/src/styles/programme.css` against `original-design/styles-v2.css` for fidelity
+- Run `npx vitest` in `app/` for unit tests
+- Run `npm run build` for production build
+- Start mock server (`node server/index.js`) then dev server (`npm run dev`) to verify all 6 routes
+
+### Technical details
+
+- 3 commits: c839011, c4309fe, f8731ce
+- Build output: 14.49 KB CSS + 340 KB JS (106 KB gzipped)
+- All 6 screens verified via Playwright + VLM
+- 6 unit tests passing
